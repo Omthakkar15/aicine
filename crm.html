@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leads — AICine Studio</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="js/crm.js" defer></script>
+</head>
+<body class="crm-body">
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="14" cy="14" r="2" fill="currentColor"/>
+        </svg>
+        <span class="logo-name">AICine</span>
+        <span class="logo-sub">Leads</span>
+      </a>
+      <a class="btn btn-ghost" href="index.html">Back to the site</a>
+      <button class="btn btn-solid" id="logout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="wrap crm-main">
+    <section class="crm-gate" id="gate">
+      <p class="index">Studio login</p>
+      <h1>Leads stay off the public page.</h1>
+      <p class="lede lede-tight">The password is not saved in this page. Leads and lead types are sealed with AES-256. The locked file can be downloaded. A browser can see that file, and it cannot read the leads without the password.</p>
+      <form class="brief" id="login-form" autocomplete="on">
+        <label class="field">
+          <span>Login id</span>
+          <input type="text" name="id" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn-solid btn-block" type="submit">Open leads</button>
+      </form>
+    </section>
+
+    <section id="board" hidden>
+      <div class="crm-head">
+        <div>
+          <p class="index">CRM</p>
+          <h1>Lead pipeline.</h1>
+        </div>
+        <label class="field crm-filter">
+          <span>Lead type</span>
+          <select id="type-filter">
+            <option value="all">All types</option>
+          </select>
+        </label>
+      </div>
+      <div class="crm-tools" id="vault-tools" hidden>
+        <button class="btn btn-ghost" id="export-leads" type="button">Download encrypted leads</button>
+        <label class="btn btn-ghost file-btn">
+          Load encrypted file
+          <input id="import-leads" type="file" accept="application/json,.json">
+        </label>
+      </div>
+      <div class="type-counts" id="type-counts"></div>
+
+      <form class="brief crm-add" id="type-form" hidden>
+        <div class="field-row">
+          <label class="field">
+            <span>New lead type</span>
+            <input type="text" name="type" maxlength="40" required placeholder="Music video">
+          </label>
+          <div class="field field-action">
+            <span>Add it to the sealed file</span>
+            <button class="btn btn-solid" type="submit">Add lead type</button>
+          </div>
+        </div>
+        <p class="form-error" id="type-error" role="alert" hidden></p>
+      </form>
+
+      <form class="brief crm-add" id="add-form">
+        <div class="field-row">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" name="name" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" required>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Lead type</span>
+            <select name="leadType" id="add-type" required></select>
+          </label>
+          <label class="field">
+            <span>Runtime</span>
+            <input type="text" name="runtime" placeholder="About 30 seconds">
+          </label>
+        </div>
+        <label class="field">
+          <span>Brief</span>
+          <textarea name="message" rows="3" required></textarea>
+        </label>
+        <p class="form-error" id="add-error" role="alert" hidden></p>
+        <button class="btn btn-solid" type="submit">Add lead</button>
+      </form>
+
+      <div class="pipeline" id="lead-list" aria-label="Lead pipeline"></div>
+      <p class="form-note" id="empty-leads" hidden>No leads in this type yet.</p>
+      <p class="form-note" id="vault-note" hidden>GitHub Pages cannot take a visitor’s form into this file. Add the lead here, then download the encrypted JSON and keep that file.</p>
+    </section>
+  </main>
+</body>
+</html>
